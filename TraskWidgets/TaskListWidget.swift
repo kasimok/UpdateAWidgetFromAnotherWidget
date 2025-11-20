@@ -33,7 +33,7 @@
 import WidgetKit
 import SwiftUI
 
-struct TaskListProvider: TimelineProvider {
+struct TaskListProvider: AppIntentTimelineProvider {
   private var storedTasks: [TaskItem] {
     UserDefaultStore()
       .loadTasks()
@@ -43,13 +43,13 @@ struct TaskListProvider: TimelineProvider {
     return TaskListEntry(date: Date(), tasks: TaskItem.sampleTasks)
   }
   
-  func getSnapshot(in context: Context, completion: @escaping (TaskListEntry) -> Void) {
-    completion(TaskListEntry(date: Date(), tasks: storedTasks))
+  func snapshot(for configuration: TaskListConfigIntent, in context: Context) async -> TaskListEntry {
+    return TaskListEntry(date: Date(), tasks: storedTasks)
   }
   
-  func getTimeline(in context: Context, completion: @escaping (Timeline<TaskListEntry>) -> Void) {
+  func timeline(for configuration: TaskListConfigIntent, in context: Context) async -> Timeline<TaskListEntry> {
     let entry = TaskListEntry(date: Date(), tasks: storedTasks)
-    completion(Timeline(entries: [entry], policy: .never))
+    return Timeline(entries: [entry], policy: .never)
   }
 }
 
@@ -86,8 +86,9 @@ struct TaskListWidget: Widget {
   let kind: String = "TodoListWidget"
   
   var body: some WidgetConfiguration {
-    StaticConfiguration(
+    AppIntentConfiguration(
       kind: kind,
+      intent: TaskListConfigIntent.self,
       provider: TaskListProvider()
     ) { entry in
       TaskListWidgetEntryView(entry: entry)
@@ -97,6 +98,7 @@ struct TaskListWidget: Widget {
     .supportedFamilies([.systemMedium])
   }
 }
+
 
 #Preview(as: .systemMedium) {
   TaskListWidget()

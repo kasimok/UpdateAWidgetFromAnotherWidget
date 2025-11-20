@@ -32,7 +32,15 @@
 
 import WidgetKit
 import AppIntents
+import OSLog
 
+let logger = Logger(subsystem: "Trask-Widget", category: "TaskIntent")
+
+/// Simple configuration intent for TaskListWidget
+struct TaskListConfigIntent: WidgetConfigurationIntent {
+  static var title: LocalizedStringResource = "Task List"
+  static var description = IntentDescription("Shows your task list.")
+}
 
 /// checkdone a task (progress)
 struct CompleteTaskIntent: WidgetConfigurationIntent {
@@ -49,8 +57,9 @@ struct CompleteTaskIntent: WidgetConfigurationIntent {
   var taskEntity: TaskEntity
 
   func perform() async throws -> some IntentResult {
-    WidgetCenter.shared.reloadAllTimelines()
+    logger.debug("CompleteTaskIntent perform() called for task: \(self.taskEntity.task.name)")
     UserDefaultStore().completeTask(taskEntity.task)
+    WidgetCenter.shared.reloadAllTimelines()
     return .result()
   }
 }
@@ -71,8 +80,9 @@ struct ProgressTaskIntent: WidgetConfigurationIntent {
   var taskEntity: TaskEntity
 
   func perform() async throws -> some IntentResult {
-    WidgetCenter.shared.reloadAllTimelines()
+    logger.debug("ProgressTaskIntent perform() called for task: \(self.taskEntity.task.name)")
     UserDefaultStore().stepTask(taskEntity.task)
+    WidgetCenter.shared.reloadAllTimelines()
     return .result()
   }
 }
@@ -92,8 +102,9 @@ struct DeprogressTaskIntent: WidgetConfigurationIntent {
   var taskEntity: TaskEntity
 
   func perform() async throws -> some IntentResult {
-    WidgetCenter.shared.reloadAllTimelines()
+    logger.debug("DeprogressTaskIntent perform() called for task: \(self.taskEntity.task.name)")
     UserDefaultStore().destepTask(taskEntity.task)
+    WidgetCenter.shared.reloadAllTimelines()
     return .result()
   }
 }
