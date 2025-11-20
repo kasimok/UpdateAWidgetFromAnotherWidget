@@ -62,10 +62,7 @@ struct TodoListEntry: TimelineEntry {
 
 struct TodoListWidgetEntryView: View {
   var entry: TodoListProvider.Entry
-  
-  @Environment(\.widgetFamily)
-  var widgetFamily
-  
+
   var body: some View {
     ForEach(entry.todos.prefix(3)) { todo in
       HStack {
@@ -76,7 +73,7 @@ struct TodoListWidgetEntryView: View {
           .foregroundColor(todo.tint.color)
           .frame(maxWidth: .infinity, alignment: .leading)
         
-        Toggle(isOn: todo.isCompleted, intent: TaskIntent(taskEntity: TaskEntity(task: todo))) {
+        Toggle(isOn: todo.isCompleted, intent: ProgressTaskIntent(taskEntity: TaskEntity(task: todo))) {
           Image(systemName: "checkmark")
         }
       }

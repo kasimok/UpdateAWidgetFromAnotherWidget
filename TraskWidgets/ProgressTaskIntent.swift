@@ -33,7 +33,8 @@
 import WidgetKit
 import AppIntents
 
-struct TaskIntent: WidgetConfigurationIntent {
+/// Progress a task (progress + 1)
+struct ProgressTaskIntent: WidgetConfigurationIntent {
   static var title: LocalizedStringResource = "Progress Task"
   static var description = IntentDescription("Select the task to progress.")
 
@@ -48,6 +49,26 @@ struct TaskIntent: WidgetConfigurationIntent {
 
   func perform() async throws -> some IntentResult {
     UserDefaultStore().stepTask(taskEntity.task)
+    return .result()
+  }
+}
+
+///  Deprogress a task(progress - 1)
+struct DeprogressTaskIntent: WidgetConfigurationIntent {
+  static var title: LocalizedStringResource = "Deprogress Task"
+  static var description = IntentDescription("Select the task to deprogress.")
+
+  init() {}
+
+  init(taskEntity: TaskEntity) {
+    self.taskEntity = taskEntity
+  }
+
+  @Parameter(title: "Task")
+  var taskEntity: TaskEntity
+
+  func perform() async throws -> some IntentResult {
+    UserDefaultStore().destepTask(taskEntity.task)
     return .result()
   }
 }

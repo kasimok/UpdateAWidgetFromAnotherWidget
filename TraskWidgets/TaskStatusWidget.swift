@@ -38,11 +38,11 @@ struct TaskTimelineProvider: AppIntentTimelineProvider {
     return TaskEntry(date: Date(), task: TaskItem("Sample Task"))
   }
 
-  func snapshot(for configuration: TaskIntent, in context: Context) async -> TaskEntry {
+  func snapshot(for configuration: ProgressTaskIntent, in context: Context) async -> TaskEntry {
     return TaskEntry(date: Date(), task: configuration.taskEntity.task)
   }
 
-  func timeline(for configuration: TaskIntent, in context: Context) async -> Timeline<TaskEntry> {
+  func timeline(for configuration: ProgressTaskIntent, in context: Context) async -> Timeline<TaskEntry> {
     let entry = TaskEntry(date: Date(), task: configuration.taskEntity.task)
 
     return Timeline(entries: [entry], policy: .never)
@@ -84,12 +84,23 @@ struct TaskStatusWidgetEntryView: View {
       .bold()
       .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-      Button(intent: TaskIntent(taskEntity: TaskEntity(task: entry.task))) {
-        Image(systemName: buttonImage)
+      HStack(spacing: 10) {
+        Button(intent: ProgressTaskIntent(taskEntity: TaskEntity(task: entry.task))) {
+          Image(systemName: buttonImage)
+            .frame(width: 20, height: 20)
+        }
+        .disabled(entry.task.isCompleted)
+        .bold()
+        .tint(.primary)
+        
+        Button(intent: DeprogressTaskIntent(taskEntity: TaskEntity(task: entry.task))) {
+          Image(systemName: "minus")
+            .frame(width: 20, height: 20)
+        }
+        .disabled(!entry.task.canMinus)
+        .bold()
+        .tint(.primary)
       }
-      .disabled(entry.task.isCompleted)
-      .bold()
-      .tint(.primary)
     }
     .containerBackground(entry.task.tint.color, for: .widget)
   }
@@ -105,7 +116,7 @@ struct TaskStatusWidget: Widget {
   var body: some WidgetConfiguration {
     AppIntentConfiguration(
       kind: kind,
-      intent: TaskIntent.self,
+      intent: ProgressTaskIntent.self,
       provider: TaskTimelineProvider()
     ) { entry in
       TaskStatusWidgetEntryView(entry: entry)

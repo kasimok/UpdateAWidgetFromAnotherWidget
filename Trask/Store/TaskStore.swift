@@ -80,6 +80,15 @@ class UserDefaultStore: TaskStore {
     tasks[index].progress()
     saveTasks(tasks)
   }
+  
+  func destepTask(_ task: TaskItem) {
+    Logger.main.debug("Destepping task \(task.name)...")
+    var tasks = loadTasks()
+    guard let index = tasks.firstIndex(where: { $0.id == task.id }) else { return }
+
+    tasks[index].deprogress()
+    saveTasks(tasks)
+  }
 }
 
 // MARK: - Sample Store (read-only)

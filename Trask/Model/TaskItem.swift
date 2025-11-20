@@ -53,12 +53,19 @@ struct TaskItem: Identifiable, Codable {
   let category: Category
 
   var isCompleted: Bool { status.progress == status.targetCount }
+  var canMinus: Bool { status.progress > 0 }
   var isToDo: Bool { status.targetCount == 1 }
 
   mutating func progress() {
     guard !isCompleted else { return }
 
     status.progress += 1
+  }
+  
+  mutating func deprogress() {
+    guard canMinus else { return }
+
+    status.progress -= 1
   }
 }
 
