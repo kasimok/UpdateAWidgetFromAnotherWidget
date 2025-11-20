@@ -94,7 +94,7 @@ extension TaskItem {
 
   static var sampleTasks: [TaskItem] {
     [
-      TaskItem("Daily glasses of water", tint: .blue, targetCount: 6, category: .health),
+      TaskItem("Drink water", tint: .blue, targetCount: 6, category: .health),
       TaskItem("Pilates", tint: .green, category: .gym),
       TaskItem(name: "Espresso cups", tint: .brown, status: .init(progress: 1, targetCount: 3), category: .coffee)
     ]
