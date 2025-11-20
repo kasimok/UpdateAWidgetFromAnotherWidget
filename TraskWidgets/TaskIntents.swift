@@ -33,6 +33,29 @@
 import WidgetKit
 import AppIntents
 
+
+/// checkdone a task (progress)
+struct CompleteTaskIntent: WidgetConfigurationIntent {
+  static var title: LocalizedStringResource = "Complete a Task"
+  static var description = IntentDescription("Select the task to complete.")
+
+  init() {}
+
+  init(taskEntity: TaskEntity) {
+    self.taskEntity = taskEntity
+  }
+
+  @Parameter(title: "Task")
+  var taskEntity: TaskEntity
+
+  func perform() async throws -> some IntentResult {
+    WidgetCenter.shared.reloadAllTimelines()
+    UserDefaultStore().completeTask(taskEntity.task)
+    return .result()
+  }
+}
+
+
 /// Progress a task (progress + 1)
 struct ProgressTaskIntent: WidgetConfigurationIntent {
   static var title: LocalizedStringResource = "Progress Task"
@@ -48,6 +71,7 @@ struct ProgressTaskIntent: WidgetConfigurationIntent {
   var taskEntity: TaskEntity
 
   func perform() async throws -> some IntentResult {
+    WidgetCenter.shared.reloadAllTimelines()
     UserDefaultStore().stepTask(taskEntity.task)
     return .result()
   }
@@ -68,6 +92,7 @@ struct DeprogressTaskIntent: WidgetConfigurationIntent {
   var taskEntity: TaskEntity
 
   func perform() async throws -> some IntentResult {
+    WidgetCenter.shared.reloadAllTimelines()
     UserDefaultStore().destepTask(taskEntity.task)
     return .result()
   }

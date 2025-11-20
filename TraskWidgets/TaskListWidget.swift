@@ -33,47 +33,45 @@
 import WidgetKit
 import SwiftUI
 
-struct TodoListProvider: TimelineProvider {
-  private var storedTodos: [TaskItem] {
+struct TaskListProvider: TimelineProvider {
+  private var storedTasks: [TaskItem] {
     UserDefaultStore()
       .loadTasks()
-      .filter(\.isToDo)
   }
   
-  func placeholder(in context: Context) -> TodoListEntry {
-    return TodoListEntry(date: Date(), todos: TaskItem.sampleTasks)
+  func placeholder(in context: Context) -> TaskListEntry {
+    return TaskListEntry(date: Date(), tasks: TaskItem.sampleTasks)
   }
   
-  func getSnapshot(in context: Context, completion: @escaping (TodoListEntry) -> Void) {
-    completion(TodoListEntry(date: Date(), todos: storedTodos))
+  func getSnapshot(in context: Context, completion: @escaping (TaskListEntry) -> Void) {
+    completion(TaskListEntry(date: Date(), tasks: storedTasks))
   }
   
-  func getTimeline(in context: Context, completion: @escaping (Timeline<TodoListEntry>) -> Void) {
-    let entry = TodoListEntry(date: Date(), todos: storedTodos)
-    
+  func getTimeline(in context: Context, completion: @escaping (Timeline<TaskListEntry>) -> Void) {
+    let entry = TaskListEntry(date: Date(), tasks: storedTasks)
     completion(Timeline(entries: [entry], policy: .never))
   }
 }
 
-struct TodoListEntry: TimelineEntry {
+struct TaskListEntry: TimelineEntry {
   let date: Date
-  let todos: [TaskItem]
+  let tasks: [TaskItem]
 }
 
-struct TodoListWidgetEntryView: View {
-  var entry: TodoListProvider.Entry
+struct TaskListWidgetEntryView: View {
+  var entry: TaskListProvider.Entry
 
   var body: some View {
-    ForEach(entry.todos.prefix(3)) { todo in
+    ForEach(entry.tasks.prefix(3)) { task in
       HStack {
-        Label(todo.name, systemImage: todo.category.systemImage)
+        Label(task.descriptiveName, systemImage: task.category.systemImage)
           .padding([.vertical])
           .font(.headline)
-          .strikethrough(todo.isCompleted)
-          .foregroundColor(todo.tint.color)
+          .strikethrough(task.isCompleted)
+          .foregroundColor(task.tint.color)
           .frame(maxWidth: .infinity, alignment: .leading)
         
-        Toggle(isOn: todo.isCompleted, intent: ProgressTaskIntent(taskEntity: TaskEntity(task: todo))) {
+        Toggle(isOn: task.isCompleted, intent: CompleteTaskIntent(taskEntity: TaskEntity(task: task))) {
           Image(systemName: "checkmark")
         }
       }
@@ -84,15 +82,15 @@ struct TodoListWidgetEntryView: View {
   }
 }
 
-struct TodoListWidget: Widget {
+struct TaskListWidget: Widget {
   let kind: String = "TodoListWidget"
   
   var body: some WidgetConfiguration {
     StaticConfiguration(
       kind: kind,
-      provider: TodoListProvider()
+      provider: TaskListProvider()
     ) { entry in
-      TodoListWidgetEntryView(entry: entry)
+      TaskListWidgetEntryView(entry: entry)
     }
     .configurationDisplayName("Overall task status")
     .description("Shows the list of completed tasks")
@@ -101,9 +99,9 @@ struct TodoListWidget: Widget {
 }
 
 #Preview(as: .systemMedium) {
-  TodoListWidget()
+  TaskListWidget()
 } timeline: {
-  TodoListEntry(date: Date(), todos: TaskItem.sampleTodos)
+  TaskListEntry(date: Date(), tasks: TaskItem.sampleTodos)
 }
 
 private extension TaskItem {

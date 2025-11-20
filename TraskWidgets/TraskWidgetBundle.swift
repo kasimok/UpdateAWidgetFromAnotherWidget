@@ -38,12 +38,12 @@ import OSLog
 struct TraskWidgetBundle: WidgetBundle {
   var body: some Widget {
     TaskStatusWidget()
-    TodoListWidget()
+    TaskListWidget()
   }
 }
 
 extension Logger {
-  private static let traskWidget = Bundle.main.bundleIdentifier ?? "app.trask.Trask.TraskWidgets"
+  private static let traskWidget = Bundle.main.bundleIdentifier ?? "com.cleverlearn.Trask"
 
   static let main = Logger(subsystem: traskWidget, category: "main")
 }

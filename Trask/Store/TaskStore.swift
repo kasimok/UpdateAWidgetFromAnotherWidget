@@ -41,7 +41,7 @@ protocol TaskStore {
 
 // MARK: - UserDefault Store
 class UserDefaultStore: TaskStore {
-  static let groupStore = UserDefaults(suiteName: "group.app.trask.Trask") ?? .standard
+  static let groupStore = UserDefaults(suiteName: "group.com.cleverlearn.Trask") ?? .standard
 
   private let userDefaults: UserDefaults
   private let tasksKey = "tasks"
@@ -87,6 +87,14 @@ class UserDefaultStore: TaskStore {
     guard let index = tasks.firstIndex(where: { $0.id == task.id }) else { return }
 
     tasks[index].deprogress()
+    saveTasks(tasks)
+  }
+  
+  func completeTask(_ task: TaskItem) {
+    Logger.main.debug("Completing task \(task.name)...")
+    var tasks = loadTasks()
+    guard let index = tasks.firstIndex(where: { $0.id == task.id }) else { return }
+    tasks[index].checkprogress()
     saveTasks(tasks)
   }
 }

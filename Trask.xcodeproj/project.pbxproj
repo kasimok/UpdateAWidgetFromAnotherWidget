@@ -16,19 +16,19 @@
 		D227BD262B0F9194007B41F1 /* NewTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D227BD252B0F9194007B41F1 /* NewTaskView.swift */; };
 		D27DF8A12B0CED7700267628 /* TaskItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = D27DF8A02B0CED7700267628 /* TaskItem.swift */; };
 		D27DF8A32B0CFECF00267628 /* TaskRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D27DF8A22B0CFECF00267628 /* TaskRowView.swift */; };
-		D2D1949B2B2D808C00FE66D4 /* TodoListWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2D1949A2B2D808C00FE66D4 /* TodoListWidget.swift */; };
+		D2D1949B2B2D808C00FE66D4 /* TaskListWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2D1949A2B2D808C00FE66D4 /* TaskListWidget.swift */; };
 		D2D403E12B123817000BDAAF /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D2EC5DE82B12276A00836BB0 /* WidgetKit.framework */; };
 		D2D403E22B123817000BDAAF /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D2EC5DEA2B12276B00836BB0 /* SwiftUI.framework */; };
 		D2D403E52B123817000BDAAF /* TraskWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2D403E42B123817000BDAAF /* TraskWidgetBundle.swift */; };
 		D2D403E72B123817000BDAAF /* TaskStatusWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2D403E62B123817000BDAAF /* TaskStatusWidget.swift */; };
-		D2D403E92B123817000BDAAF /* ProgressTaskIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2D403E82B123817000BDAAF /* ProgressTaskIntent.swift */; };
+		D2D403E92B123817000BDAAF /* TaskIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2D403E82B123817000BDAAF /* TaskIntents.swift */; };
 		D2D403EB2B123819000BDAAF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D2D403EA2B123819000BDAAF /* Assets.xcassets */; };
 		D2D403EF2B123819000BDAAF /* TraskWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D2D403E02B123817000BDAAF /* TraskWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		D2D403F42B123B0C000BDAAF /* TaskItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = D27DF8A02B0CED7700267628 /* TaskItem.swift */; };
 		D2D403F52B123B12000BDAAF /* Tint.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2EC5DDA2B11DD4B00836BB0 /* Tint.swift */; };
 		D2D403F62B123B15000BDAAF /* Category.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2EC5DDC2B11DE8200836BB0 /* Category.swift */; };
 		D2D403F72B123C0D000BDAAF /* TaskStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2EC5DE02B11F7BC00836BB0 /* TaskStore.swift */; };
-		D2E0ECF82B15CC0000EABC05 /* ProgressTaskIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2D403E82B123817000BDAAF /* ProgressTaskIntent.swift */; };
+		D2E0ECF82B15CC0000EABC05 /* TaskIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2D403E82B123817000BDAAF /* TaskIntents.swift */; };
 		D2EC5DD92B11D16000836BB0 /* TintPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2EC5DD82B11D16000836BB0 /* TintPicker.swift */; };
 		D2EC5DDB2B11DD4B00836BB0 /* Tint.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2EC5DDA2B11DD4B00836BB0 /* Tint.swift */; };
 		D2EC5DDD2B11DE8200836BB0 /* Category.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2EC5DDC2B11DE8200836BB0 /* Category.swift */; };
@@ -71,11 +71,11 @@
 		D227BD252B0F9194007B41F1 /* NewTaskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewTaskView.swift; sourceTree = "<group>"; };
 		D27DF8A02B0CED7700267628 /* TaskItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskItem.swift; sourceTree = "<group>"; };
 		D27DF8A22B0CFECF00267628 /* TaskRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskRowView.swift; sourceTree = "<group>"; };
-		D2D1949A2B2D808C00FE66D4 /* TodoListWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoListWidget.swift; sourceTree = "<group>"; };
+		D2D1949A2B2D808C00FE66D4 /* TaskListWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListWidget.swift; sourceTree = "<group>"; };
 		D2D403E02B123817000BDAAF /* TraskWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TraskWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		D2D403E42B123817000BDAAF /* TraskWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TraskWidgetBundle.swift; sourceTree = "<group>"; };
 		D2D403E62B123817000BDAAF /* TaskStatusWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskStatusWidget.swift; sourceTree = "<group>"; };
-		D2D403E82B123817000BDAAF /* ProgressTaskIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressTaskIntent.swift; sourceTree = "<group>"; };
+		D2D403E82B123817000BDAAF /* TaskIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskIntents.swift; sourceTree = "<group>"; };
 		D2D403EA2B123819000BDAAF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D2D403EC2B123819000BDAAF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		D2D403F32B12382D000BDAAF /* TraskWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TraskWidgets.entitlements; sourceTree = "<group>"; };
@@ -178,9 +178,9 @@
 		D2D403E32B123817000BDAAF /* TraskWidgets */ = {
 			isa = PBXGroup;
 			children = (
-				D2D403E82B123817000BDAAF /* ProgressTaskIntent.swift */,
+				D2D403E82B123817000BDAAF /* TaskIntents.swift */,
 				D2D403E62B123817000BDAAF /* TaskStatusWidget.swift */,
-				D2D1949A2B2D808C00FE66D4 /* TodoListWidget.swift */,
+				D2D1949A2B2D808C00FE66D4 /* TaskListWidget.swift */,
 				D2D403E42B123817000BDAAF /* TraskWidgetBundle.swift */,
 				D2D403EA2B123819000BDAAF /* Assets.xcassets */,
 				D2D403EC2B123819000BDAAF /* Info.plist */,
@@ -345,7 +345,7 @@
 				D2EC5DD92B11D16000836BB0 /* TintPicker.swift in Sources */,
 				D27DF8A12B0CED7700267628 /* TaskItem.swift in Sources */,
 				D227BD262B0F9194007B41F1 /* NewTaskView.swift in Sources */,
-				D2E0ECF82B15CC0000EABC05 /* ProgressTaskIntent.swift in Sources */,
+				D2E0ECF82B15CC0000EABC05 /* TaskIntents.swift in Sources */,
 				D2EC5DDB2B11DD4B00836BB0 /* Tint.swift in Sources */,
 				D2EC5DDD2B11DE8200836BB0 /* Category.swift in Sources */,
 				D227BD242B0F2B03007B41F1 /* TaskList.swift in Sources */,
@@ -362,8 +362,8 @@
 				D2D403E72B123817000BDAAF /* TaskStatusWidget.swift in Sources */,
 				D2D403F52B123B12000BDAAF /* Tint.swift in Sources */,
 				D2D403E52B123817000BDAAF /* TraskWidgetBundle.swift in Sources */,
-				D2D403E92B123817000BDAAF /* ProgressTaskIntent.swift in Sources */,
-				D2D1949B2B2D808C00FE66D4 /* TodoListWidget.swift in Sources */,
+				D2D403E92B123817000BDAAF /* TaskIntents.swift in Sources */,
+				D2D1949B2B2D808C00FE66D4 /* TaskListWidget.swift in Sources */,
 				D2D403F62B123B15000BDAAF /* Category.swift in Sources */,
 				D2D403F72B123C0D000BDAAF /* TaskStore.swift in Sources */,
 			);

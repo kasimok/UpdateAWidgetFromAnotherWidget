@@ -42,12 +42,18 @@ struct TaskItem: Identifiable, Codable {
       self.progress = progress
       self.targetCount = targetCount
     }
+    
   }
 
   // To avoid collisions, consider using a better type here, e.g. UUID
   var id: String { "\(name)" }
 
   let name: String
+  
+  var descriptiveName: String {
+    return "\(name) - \(status.description)"
+  }
+  
   let tint: Tint
   var status: Status
   let category: Category
@@ -64,8 +70,11 @@ struct TaskItem: Identifiable, Codable {
   
   mutating func deprogress() {
     guard canMinus else { return }
-
     status.progress -= 1
+  }
+  
+  mutating func checkprogress() {
+    status.progress = status.targetCount
   }
 }
 
